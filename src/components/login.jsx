@@ -55,8 +55,10 @@ const Login = () => {
       {/* {console.log(gender)}
   {console.log(user)}
   {console.log(country)} */}
-      <Stack sx={{ maxWidth: { xs: "95%", sm: "85%", md: "700px" }, margin: "auto", mt: { xs: 2, sm: 4, md: 5 }, p: { xs: 2, sm: 3 }, border: "1px solid #ddd", borderRadius: 3 }}>
-        <Typography variant="h4" component="h1" sx={{ color: "green", textAlign: "center", fontSize: { xs: "24px", sm: "32px", md: "40px" } }}>Login</Typography>
+   <Box sx={{ height: "100vh", backgroundImage: "url(images/camp1.jpg)", backgroundSize: "cover", backgroundPosition: "center", position: "relative", color: "white", }} >
+       <Box sx={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.5)",marginTop:'100px'}} >
+      <Stack sx={{ maxWidth: { xs: "95%", sm: "85%", md: "700px" },backgroundColor:'rgba(231, 205, 205, 0.43)', margin: "auto", mt: { xs: 2, sm: 4, md: 5 }, p: { xs: 2, sm: 3 }, border: "1px solid #ddd", borderRadius: 3 }}>
+        <Typography variant="h4" component="h1" sx={{ color: "orange", textAlign: "center", fontSize: { xs: "24px", sm: "32px", md: "40px" }, marginBottom:"50px" ,fontWeight:'bold'}}>Login</Typography>
         <Stack spacing={2} direction="column">
           <Grid container spacing={2} size={12}>
             <Grid size={{ xs: 12, md: 12 }}>
@@ -68,11 +70,13 @@ const Login = () => {
             
           </Grid>
         </Stack>
-        <Button variant="contained" fullWidth sx={{ mt: { xs: 2, sm: 3 } }} onClick={handleLogin}>Login</Button>
+        <Button variant="contained" color='warning' fullWidth sx={{ mt: { xs: 2, sm: 3 } }} onClick={handleLogin}>Login</Button>
         <Typography variant="body1" component="p" sx={{ textAlign: "center", mt: 2 }}>
-         don't have account? <Button variant="text" onClick={()=>navigate('/')}>Register</Button>
+         don't have account? <Button variant="text" color='warning' onClick={()=>navigate('/')}>Register</Button>
         </Typography>
       </Stack>
+      </Box>
+      </Box>
     </>
   );
 }

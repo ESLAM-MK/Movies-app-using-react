@@ -130,8 +130,10 @@ const Register = () => {
       {/* {console.log(gender)}
   {console.log(user)}
   {console.log(country)} */}
-      <Stack sx={{ maxWidth: { xs: "95%", sm: "85%", md: "700px" }, margin: "auto", mt: { xs: 2, sm: 4, md: 5 }, p: { xs: 2, sm: 3 }, border: "1px solid #ddd", borderRadius: 3 }}>
-        <Typography variant="h4" component="h1" sx={{ color: "green", textAlign: "center", fontSize: { xs: "24px", sm: "32px", md: "40px" } }}>Register</Typography>
+   <Box sx={{ height: "120vh", backgroundImage: "url(images/camp1.jpg)", backgroundSize: "cover", backgroundPosition: "center", position: "relative", color: "white", }} >
+         <Box sx={{ position: "absolute", inset: 0, background: "rgba(0, 0, 0, 0.5)",marginTop:'80px'}} >
+      <Stack sx={{ maxWidth: { xs: "95%", sm: "85%", md: "700px" },backgroundColor:'rgba(231, 205, 205, 0.43)', margin: "auto", mt: { xs: 2, sm: 4, md: 5 }, p: { xs: 2, sm: 3 }, border: "1px solid #ddd", borderRadius: 3 }}>
+        <Typography variant="h4" component="h1" sx={{ color: "orange", textAlign: "center", fontSize: { xs: "24px", sm: "32px", md: "40px" , marginBottom:"50px" ,fontWeight:'bold'} }}>Register</Typography>
         <Stack spacing={2} direction="column">
           <Grid container spacing={2} size={12}>
             <Grid size={{ xs: 12, md: 6 }}>
@@ -171,7 +173,7 @@ const Register = () => {
           </FormControl>
           <FormControl>
             <FormLabel>favourate genre</FormLabel>
-            <FormGroup row sx={{ flexDirection: { xs: "column", sm: "row" } }} required>
+            <FormGroup row sx={{ flexDirection: { xs: "column", sm: "row" } }}  required>
               <FormControlLabel control={<Checkbox onChange={handleChangeOfGenre} value="Romantic" />} label="Romantic" />
               <FormControlLabel control={<Checkbox onChange={handleChangeOfGenre} value="War" />} label="War" />
               <FormControlLabel control={<Checkbox onChange={handleChangeOfGenre} value="Horror" />} label="Horror" />
@@ -182,11 +184,13 @@ const Register = () => {
            {touched.genres&& user.genres.length===0  &&   (<Typography  component="body2" sx={{ color: "red", textAlign: "center" }}>choose at least one genre </Typography>
         )}
                 </Stack>
-        <Button variant="contained" fullWidth sx={{ mt: { xs: 2, sm: 3 } }} onClick={handleRegister}>Register</Button>
+        <Button variant="contained" color='warning' fullWidth sx={{ mt: { xs: 2, sm: 3 } }} onClick={handleRegister}>Register</Button>
         <Typography variant="body1" component="p" sx={{ textAlign: "center", mt: 2 }}>
-          have account? <Button variant="text" onClick={()=>navigate('/login')}>Login</Button>
+          have account? <Button variant="text" color='warning' onClick={()=>navigate('/login')}>Login</Button>
         </Typography>
       </Stack>
+      </Box>
+      </Box>
     </>
   );
 }

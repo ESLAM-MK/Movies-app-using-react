@@ -1,42 +1,67 @@
-import React from 'react';
+import { Box, Typography, Avatar, Stack, Chip, Grid, Paper } from "@mui/material";
 
 const About = () => {
-    return (
-        <>
-        <div className="container my-5">
-  <div className="text-center mb-5">
-    <h1 className="fw-bold text-primary">About Me</h1>
-  </div>
-  <div className="row align-items-center">
+  return (
+    <Box sx={{ maxWidth: 1100, mx: "auto", px: 2, py: 6 }}>
 
-    <div className="col-md-4 text-center mb-4 mb-md-0">
-      <img src="images/mee.PNG" alt="Eslam Medhat" className="img-fluid rounded-circle shadow-sm" style={{maxWidth:"250px"}}></img>
-    </div>
-    <div className="col-md-8">
-      <h2 className="fw-bold">Eslam Medhat</h2>
-      <h5 className="text-primary mb-3">Full Stack Web Developer</h5>
-      <p>
-        Hello! I'm <strong>Eslam Medhat</strong>, a Full Stack Web Developer with expertise in building modern web applications using Angular, Node.js, and other cutting-edge technologies. I enjoy creating responsive, user-friendly, and performant web solutions that bring ideas to life.
-      </p>
-      <p>
-        I have experience in developing dynamic front-end interfaces, designing efficient backend APIs, and integrating databases for seamless data management. My focus is on writing clean, maintainable code and delivering high-quality products that exceed client expectations.
-      </p>
-      <h5 className="mt-4 fw-bold">Skills:</h5>
-      <div className="d-flex flex-wrap gap-2">
-        <span className="badge bg-primary">Angular</span>
-        <span className="badge bg-success">Node.js</span>
-        <span className="badge bg-warning text-dark">HTML</span>
-        <span className="badge bg-info text-dark">CSS</span>
-        <span className="badge bg-secondary">JavaScript</span>
-        <span className="badge bg-dark">TypeScript</span>
-        <span className="badge bg-danger">MongoDB</span>
-        <span className="badge bg-primary">REST API</span>
-      </div>
-    </div>
-  </div>
-</div>
-        </>
-    );
-}
+      <Typography variant="h3" textAlign="center" fontWeight="bold" mb={5}>
+        About Me
+      </Typography>
+
+      <Paper elevation={3} sx={{ p: { xs: 2, md: 4 }, borderRadius: 4 }}>
+
+        <Grid container spacing={4} alignItems="center">
+
+          <Grid item xs={12} md={4}>
+            <Box display="flex" justifyContent="center">
+              <Avatar
+                src="/images/mee.PNG"
+                sx={{ width: 200, height: 200 }}
+              />
+            </Box>
+          </Grid>
+
+          <Grid item xs={12} md={8}>
+
+            <Typography variant="h4" fontWeight="bold">
+              Eslam Medhat
+            </Typography>
+
+            <Typography variant="h6" color="primary" mb={2}>
+              Full Stack Web Developer
+            </Typography>
+
+            <Typography paragraph>
+              Hello! I'm <b>Eslam Medhat</b>, a Full Stack Web Developer with expertise in building modern web applications using Angular, Node.js, and other cutting-edge technologies. I enjoy creating responsive, user-friendly, and performant web solutions.
+            </Typography>
+
+            <Typography paragraph>
+              I focus on clean code, scalable architecture, and delivering high-quality products that solve real problems.
+            </Typography>
+
+            <Typography variant="h6" fontWeight="bold" mt={3} mb={2}>
+              Skills:
+            </Typography>
+
+            <Stack direction="row" flexWrap="wrap" gap={1}>
+              <Chip label="Angular" color="primary" />
+              <Chip label="Node.js" color="success" />
+              <Chip label="HTML" color="warning" />
+              <Chip label="CSS" color="info" />
+              <Chip label="JavaScript" />
+              <Chip label="TypeScript" color="secondary" />
+              <Chip label="MongoDB" color="error" />
+              <Chip label="REST API" color="primary" />
+            </Stack>
+
+          </Grid>
+
+        </Grid>
+
+      </Paper>
+
+    </Box>
+  );
+};
 
 export default About;

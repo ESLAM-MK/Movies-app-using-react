@@ -7,7 +7,7 @@ const Home = lazy(() => import("./pages/Home"));
 import Layout from './pages/layout'
 const About = lazy(()=>import("./pages/about"))
 // import About from './components/about'
-const Navbar=lazy(()=>import("./components/navbar")) 
+// const Navbar=lazy(()=>import("./components/navbar")) 
 // import Home from './pages/Home'
 const Contactus =lazy(()=>import("./pages/contactus"))
 const Details =lazy(()=>import("./pages/Details")) 

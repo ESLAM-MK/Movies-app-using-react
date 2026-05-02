@@ -421,8 +421,42 @@
       "gender": "Male",
       "country": "Paris",
       "loggedIn": true,
-      "fav": [],
+      "fav": [
+        {
+          "id": "DXiFeUVoOrU",
+          "title": "New movie",
+          "popularty": "10000",
+          "vote_average": 6.756,
+          "poster_path": "/72AoFPC5TY4DfJwXXS9rPwPeReD.jpg"
+        }
+      ],
       "id": "GUAk5jlWdM4"
+    },
+    {
+      "name": "Eslam Medhat",
+      "email": "medhateslam190500@gmail.com",
+      "password": "$2b$10$IGtP76RffCNbWi9ISvSxAuIT2BhMrRmznwTHMXLcaFzlFk9gnhJc.",
+      "genres": [
+        "War"
+      ],
+      "gender": "Male",
+      "country": "Egypt",
+      "loggedIn": false,
+      "fav": [],
+      "id": "6yp5cNHlnjE"
+    },
+    {
+      "name": "Eslam Medhat",
+      "email": "medhateslam085@gmail.com",
+      "password": "$2b$10$sO8l1HR6zWPgOTxli.Y5peiiqXYEFcBHsKSx1OCQrUtrCFA8vlQuu",
+      "genres": [
+        "Horror"
+      ],
+      "gender": "Male",
+      "country": "Egypt",
+      "loggedIn": true,
+      "fav": [],
+      "id": "V_1K0fv_Cr4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -25,11 +25,11 @@ const user =useSelector(state=>state.users.currentUser)
         p: 2
       }}
     >
-      <CardContent>
-        <Stack spacing={2} alignItems="center">
+      <CardContent >
+        <Stack spacing={2} alignItems="center" sx={{display:'flex',alignItems:'center'}}>
 
-          <Avatar sx={{ width: 80, height: 80 ,backgroundColor:"red"}}>
-            {user.name.charAt(0)}
+          <Avatar sx={{ width: 120, height: 120 ,backgroundColor:"red"}}>
+           <Typography variant="h2" fontWeight="bold"> {user.name.charAt(0)}</Typography>
           </Avatar>
 
           <Typography variant="h5" fontWeight="bold">
@@ -37,7 +37,7 @@ const user =useSelector(state=>state.users.currentUser)
           </Typography>
 
           <Typography variant="body2" color="text.secondary">
-            <strong>Email:</strong> {user.email}
+            <strong >Email:</strong> {user.email}
           </Typography>
 
           <Divider sx={{ width: "100%" }} />

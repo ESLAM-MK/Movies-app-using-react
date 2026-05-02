@@ -4,7 +4,7 @@ import { useLoaderData, useParams } from 'react-router-dom';
 import { MoviesContext } from '../contexts/moviesContextProviders';
 import { useContext } from 'react';
 import { useSelector } from 'react-redux';
-
+import { Box, Card, Grid, Typography, Button } from "@mui/material";
 const Details = () => {
     const [movieDetails, setMovieDetails] = useState({})
     // const {movies,setMovies} = useContext(MoviesContext)
@@ -19,54 +19,61 @@ const Details = () => {
     }, [movies,id])
     
     if (!movieDetails) return <h2>Loading...</h2>
-    return (
-        <>
-            <div className="container my-5">
-                <div className="card shadow-sm p-3">
+  return (
+    <Box sx={{ my: 5, px: 2 }} >
+      <Card sx={{ p: 3, boxShadow: 3}}>
+        <Grid container spacing={2} alignItems="center" >
+          
+          <Grid item xs={12} md={4} textAlign="center">
+            <Box
+              component="img"
+              src={`https://image.tmdb.org/t/p/w500${movieDetails.poster_path}`}
+              alt={movieDetails.title}
+              sx={{
+                maxWidth: "500px",
+                maxHeight: "350px",
+                objectFit: "cover",
+                borderRadius: 2,
+              }}
+            />
+          </Grid>
 
-                    <div className="row align-items-center">
-                        <div className="col-md-4 text-center mb-3">
-                            <img
-                                src={`https://image.tmdb.org/t/p/w500${movieDetails.poster_path}`}
-                                className="img-fluid rounded"
-                                alt={movieDetails.title}
-                                style={{ maxHeight: "350px" }}
-                            />
-                        </div>
-                        <div className="col-md-8">
-                            <h3 className="fw-bold mb-3">{movieDetails.title}</h3>
+          <Grid item xs={12} md={8}>
+            <Typography variant="h5" fontWeight="bold" gutterBottom>
+              {movieDetails.title}
+            </Typography>
 
-                            <p className="mb-2">
-                                <i className="bi bi-calendar-event me-2 text-primary"></i>
-                               date: {movieDetails.release_date}
-                            </p>
+            <Typography sx={{ mb: 1 }}>
+              date: {movieDetails.release_date}
+            </Typography>
 
-                            <p className="mb-2">
-                                <i className="bi bi-star-fill me-2 text-warning"></i>
-                              vote_average:  {movieDetails.vote_average}
-                            </p>
+            <Typography sx={{ mb: 1 }}>
+              vote_average: {movieDetails.vote_average}
+            </Typography>
 
-                            <p className="mb-2">
-                                <i className="bi bi-graph-up me-2 text-success"></i>
-                            popularity: {movieDetails.popularity}
-                            </p>
+            <Typography sx={{ mb: 1 }}>
+              popularity: {movieDetails.popularity}
+            </Typography>
 
-                            <p className="text-muted mt-3">
-                               overview: {movieDetails.overview}
-                            </p>
+            <Typography color="text.secondary" sx={{ mt: 2 }}>
+              overview: {movieDetails.overview}
+            </Typography>
 
-                            <button className="btn btn-danger mt-2">
-                                <i className="bi bi-play-fill me-1"></i>
-                                Watch
-                            </button>
-                        </div>
+            <Button
+              variant="contained"
+              color="error"
+              sx={{ mt: 2 }}
+            >
+              Watch
+            </Button>
+          </Grid>
 
-                    </div>
+        </Grid>
+      </Card>
+    </Box>
+  );
+};
 
-                </div>
-            </div>
-        </>
-    );
-}
+
 
 export default Details;

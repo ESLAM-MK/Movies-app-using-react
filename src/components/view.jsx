@@ -2,7 +2,13 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { toggleFavourate } from '../redux/slices/usersSlice';
-
+import { Box, Button, Card, CardActionArea, CardActions, CardContent, CardMedia, Typography } from '@mui/material';
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import IconButton from '@mui/material/IconButton';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import DeleteIcon from '@mui/icons-material/Delete';
+import InfoIcon from '@mui/icons-material/Info';
+import UpdateIcon from '@mui/icons-material/Update';
 const View = ({ id, title, popularty, vote_average, poster_path, deletefun }) => {
 
     const dispatch = useDispatch();
@@ -27,89 +33,105 @@ const View = ({ id, title, popularty, vote_average, poster_path, deletefun }) =>
     };
 
     return (
-        <div
-            className="card border-0 shadow-sm"
-            style={{
-                width: "260px",
-                borderRadius: "15px",
-                overflow: "hidden",
-                transition: "0.3s",
-                cursor: "pointer"
+        <>
+          <Card sx={{ maxWidth: 280 ,borderRadius:'20px' ,position:'relative' , color: "#1e0e02",
+        overflow: "hidden",
+        transition: "0.3s",
+        "&:hover": {
+          transform: "translateY(-5px)",
+          boxShadow: "0 10px 30px rgba(235, 213, 197, 0.25)",
+        },backgroundColor:'#f8ab74'}}>
+      <CardActionArea>
+       <IconButton  onClick={handleFav} sx={{position:'absolute' ,top:10,right:5 ,backgroundColor: "rgba(188, 170, 170, 0.6)",}}>
+        {isFavorite ?
+        < FavoriteIcon color='warning'></FavoriteIcon> 
+        :< FavoriteBorderIcon color='warning'></FavoriteBorderIcon> 
+    } 
+    </IconButton>
+        <CardMedia
+          component="img"
+          height="360"
+          image={`https://image.tmdb.org/t/p/w500/${poster_path}`}
+          alt="poster"
+        />
+        <CardContent>
+          <Typography gutterBottom variant="p" component="div" sx={{fontWeight:'bold'}}>
+            {title}
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary'  }}>
+           popularity:{popularty}
+          </Typography>
+          <Typography variant="body2" sx={{ color: "#fff" }}>
+           Vote:{vote_average}
+          </Typography>
+        </CardContent>
+      </CardActionArea>
+      <CardActions>
+       <Box sx={{ display: "flex", gap: 1, width: "100%" }}>
+          <Button
+            component={Link}
+            to={`/movies/update/${id}`}
+            variant="outlined"
+            startIcon={<UpdateIcon />}
+            size="small"
+            fullWidth
+            sx={{
+ borderColor: "#ff6b00",
+                backgroundColor: "#ff6b00",              color: "white",
+              "&:hover": {
+                // borderColor: "#ff6b00",
+                backgroundColor: "white",
+                color:'#ff6b00'
+              },
             }}
-        >
-            <div style={{ position: "relative" }}>
+          >
+            Update
+          </Button>
 
-                <img
-                    src={`https://image.tmdb.org/t/p/w500/${poster_path}`}
-                    className="card-img-top"
-                    alt={title}
-                    style={{ height: "360px", objectFit: "cover" }}
-                />
+          <Button
+            to={`/movies/${id}`}
+            variant="outlined"
+            component={Link}
+            startIcon={<InfoIcon />}
+            size="small"
+            fullWidth
+            sx={{
+              
+              backgroundColor:'white',
+                borderColor: "#fff",
+                color: "black",
+              "&:hover": {
+             borderColor: "#6e4343",
+                           backgroundColor:'#6e4343',
 
-                <div
-                    onClick={handleFav}
-                    style={{
-                        position: "absolute", //علشان تظهر فوق الصوره بتاعتي
-                        top: "10px",
-                        right: "10px",
-                        background: "rgba(188, 170, 170, 0.6)",
-                        borderRadius: "50%",
-                        padding: "8px",
-                        cursor: "pointer",
-                        transition: "0.3s"
-                    }}
-                >
-                    {isFavorite ? (
-                        <svg width="20" fill="red" viewBox="0 0 512 512">
-                            <path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/>
-                        </svg>
-                    ) : (
-                        <svg width="20" fill="white" viewBox="0 0 512 512">
-                            <path d="M225.8 468.2l-2.5-2.3L48.1 303.2C17.4 274.7 0 234.7 0 192.8v-3.3c0-70.4 50-130.8 119.2-144C158.6 37.9 198.9 47 231 69.6c9 6.4 17.4 13.8 25 22.3c4.2-4.8 8.7-9.2 13.5-13.3c3.7-3.2 7.5-6.2 11.5-9C313.1 47 353.4 37.9 392.8 45.4C462 58.6 512 119.1 512 189.5v3.3c0 41.9-17.4 81.9-48.1 110.4L288.7 465.9l-2.5 2.3c-8.2 7.6-19 11.9-30.2 11.9s-22-4.2-30.2-11.9z"/>
-                        </svg>
-                    )}
-                </div>
+              color: "white",
+              },
+            }}
+          >
+            Details
+          </Button>
 
-            </div>
-
-            <div className="card-body text-center">
-
-                <h6 className="fw-bold mb-1 text-primary">{title}</h6>
-
-                <p className="text-muted mb-1" style={{ fontSize: "14px" }}>
-                     <strong className='text-black'> Popularity:</strong> {popularty}
-                </p>
-
-                <p className="fw-bold text-warning mb-2">
-                 <strong className='text-black'>Vote: </strong> {vote_average}
-                </p>
-
-            </div>
-
-            <div className="d-flex gap-1 p-2">
-
-                <Link to={`/movies/update/${id}`} className="flex-fill">
-                    <button className="btn btn-outline-primary w-100 btn-sm">
-                        Update
-                    </button>
-                </Link>
-
-                <Link to={`/movies/${id}`} className="flex-fill">
-                    <button className="btn btn-outline-danger w-100 btn-sm">
-                        Details
-                    </button>
-                </Link>
-
-                <button
-                    className="btn btn-dark flex-fill btn-sm"
-                    onClick={handleDelete}
-                >
-                    Delete
-                </button>
-
-            </div>
-
-        </div>
+          <Button
+            onClick={handleDelete}
+            variant="contained"
+            startIcon={<DeleteIcon />}
+            size="small"
+            fullWidth
+            sx={{
+                backgroundColor: "#ff3b3b",
+              
+              "&:hover": {
+              backgroundColor: "#222"
+              },
+            }}
+          >
+            Delete
+          </Button>
+        </Box>
+      </CardActions>
+    </Card>
+        
+        </>
     );
 };
 
